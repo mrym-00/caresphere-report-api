@@ -8,7 +8,7 @@ endpoint; use the Streamlit URL as the Report Analysis module destination.
 
 1. Open https://share.streamlit.io/ and sign in with GitHub.
 2. Create an app from `mrym-00/caresphere-report-api`, branch `main`, with
-   `streamlit_app.py` as the main file. Select Python 3.10 if offered.
+   `streamlit_app.py` as the main file. Select Python 3.11.
 3. In Advanced settings, add this secret without committing it to GitHub:
 
    ```toml
