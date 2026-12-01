@@ -156,10 +156,27 @@ st.markdown(
       button[data-baseweb="tab"] { background: white; border-radius: 10px 10px 0 0; padding-left: 1rem; padding-right: 1rem; }
 
       @media (max-width: 700px) {
-        .block-container { padding: .7rem .65rem 3rem; }
-        .hero { padding: 1.65rem 1.35rem; border-radius: 18px; }
-        .hero h1 { font-size: 1.7rem; }
+        .block-container { padding: .35rem .65rem 2.5rem; }
+        .app-nav { display: none; }
+        .hero {
+          padding: 1.15rem 1.1rem; border-radius: 16px;
+          margin: 0 0 .8rem; box-shadow: 0 8px 20px rgba(16,42,67,.14);
+        }
+        .hero:after {
+          width: 180px; height: 180px; right: -75px; top: -105px;
+          border-width: 32px;
+        }
+        .hero-kicker { font-size: .62rem; letter-spacing: .1em; }
+        .hero h1 {
+          font-size: 1.45rem; line-height: 1.15;
+          margin: .3rem 0 .45rem; max-width: 290px;
+        }
+        .hero p { font-size: .84rem; line-height: 1.4; }
+        .feature-row { display: none; }
         .secure-label { display: none; }
+        .upload-heading { font-size: .96rem; }
+        .upload-copy { font-size: .78rem; line-height: 1.35; }
+        [data-testid="stFileUploaderDropzone"] { padding: .65rem; }
         .report-head { align-items: flex-start; flex-direction: column; }
       }
     </style>
