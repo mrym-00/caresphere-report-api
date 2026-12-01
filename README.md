@@ -1,5 +1,31 @@
 # CareSphere report analysis backend
 
+## Free no-card deployment: Streamlit Community Cloud
+
+This is the supported free deployment path. It hosts the analyzer interface
+online and can later be opened inside CareSphere. It does not expose the FastAPI
+endpoint; use the Streamlit URL as the Report Analysis module destination.
+
+1. Open https://share.streamlit.io/ and sign in with GitHub.
+2. Create an app from `mrym-00/caresphere-report-api`, branch `main`, with
+   `streamlit_app.py` as the main file. Select Python 3.10 if offered.
+3. In Advanced settings, add this secret without committing it to GitHub:
+
+   ```toml
+   GROQ_API_KEY = "your-real-key"
+   GROQ_MODEL = "openai/gpt-oss-20b"
+   OCR_DET_MAX_SIDE = "768"
+   ```
+
+4. Deploy, then test one image and one PDF. Uploaded reports are written only to
+   temporary app storage and deleted after each analysis. Extracted content is
+   sent to Groq for the analysis step.
+
+Community Cloud is free community hosting, not an uptime-guaranteed production
+service. It can sleep, rebuild, throttle, or stop an app that exceeds its current
+resource limits. PaddleOCR accuracy must be checked after the 768-pixel detector
+limit used to reduce memory.
+
 Standalone deployment copy of the FYP OCR pipeline. The original FYP OCR folder is unchanged.
 Streamlit, patient documents, generated results, the virtual environment, and the
 original `.env` are not included. FastAPI serves the existing processing service.
