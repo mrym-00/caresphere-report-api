@@ -1,0 +1,8 @@
+**
+!requirements.txt
+!api.py
+!ocr_pipeline/
+!ocr_pipeline/*.py
+!tools/
+!tools/*.py
+!Dockerfile

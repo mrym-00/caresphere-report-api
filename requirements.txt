@@ -1,0 +1,20 @@
+# Python 3.10; keep the existing PaddleOCR 2 API used by this project.
+numpy==1.26.4
+protobuf==3.20.2
+paddlepaddle==2.6.2
+paddleocr==2.7.0.0
+opencv-python==4.6.0.66
+opencv-contrib-python==4.6.0.66
+opencv-python-headless==4.6.0.66
+# Newer pdf2docx releases conflict with PaddleOCR 2.7's PyMuPDF requirement.
+pdf2docx==0.5.8
+pypdfium2==5.8.0
+Pillow==11.3.0
+python-dotenv==1.2.2
+langchain-groq==1.1.2
+langchain-core==1.3.3
+groq==0.37.1
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+python-multipart>=0.0.9,<1.0
+reportlab>=4.2,<5.0

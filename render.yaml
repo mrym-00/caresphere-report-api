@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: caresphere-report-analysis
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Free only. OCR memory use has not been verified on this plan.
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: REPORT_API_TOKEN
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "15"
+      # Reduce detector memory for the free-tier experiment. Verify OCR accuracy.
+      - key: OCR_DET_MAX_SIDE
+        value: "768"
