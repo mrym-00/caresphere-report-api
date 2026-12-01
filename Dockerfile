@@ -11,7 +11,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    libgomp1 libglib2.0-0 libgl1 libsm6 libxext6 \
+    libgomp1 libglib2.0-0 libgl1 libsm6 libxext6 tesseract-ocr tesseract-ocr-eng \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./
@@ -20,8 +20,6 @@ RUN python -m pip install --upgrade pip && python -m pip install -r requirements
 COPY ocr_pipeline ./ocr_pipeline
 COPY tools ./tools
 COPY api.py ./
-# Download OCR weights into the image, without a Groq key or patient documents.
-RUN python -c "from ocr_pipeline.ocr import OCREngine; OCREngine()"
 
 EXPOSE 10000
 CMD ["sh", "-c", "exec python -m uvicorn api:app --host 0.0.0.0 --port ${PORT:-10000} --workers 1"]

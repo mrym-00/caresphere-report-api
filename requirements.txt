@@ -1,13 +1,7 @@
-# Python 3.10; keep the existing PaddleOCR 2 API used by this project.
+# Python 3.11; lightweight OCR for memory-limited free hosting.
 numpy==1.26.4
-protobuf==3.20.2
-paddlepaddle==2.6.2
-paddleocr==2.9.1
-# PaddleOCR 2.9 removes the obsolete PyMuPDF dependency and supports Python 3.11.
-# Keep all OpenCV variants aligned; Albumentations requires headless >=4.9.
-opencv-python==4.10.0.84
-opencv-contrib-python==4.10.0.84
 opencv-python-headless==4.10.0.84
+pytesseract==0.3.13
 pypdfium2==5.8.0
 Pillow==11.3.0
 python-dotenv==1.2.2

@@ -11,12 +11,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-# These must be set before importing the OCR service/Paddle native runtime.
+# Keep native image/OCR libraries within the free host's CPU and memory limits.
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
-os.environ.setdefault("FLAGS_use_mkldnn", "0")
 
 import streamlit as st
 from dotenv import load_dotenv
@@ -196,7 +195,7 @@ st.markdown(
 
 
 class AnalysisWorker:
-    """Keep Paddle creation and inference on the same dedicated OS thread."""
+    """Serialize OCR requests to prevent concurrent memory spikes."""
 
     def __init__(self) -> None:
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="report-ocr")

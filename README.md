@@ -14,7 +14,7 @@ endpoint; use the Streamlit URL as the Report Analysis module destination.
    ```toml
    GROQ_API_KEY = "your-real-key"
    GROQ_MODEL = "openai/gpt-oss-20b"
-   OCR_DET_MAX_SIDE = "768"
+   OCR_PSM = "6"
    ```
 
 4. Deploy, then test one image and one PDF. Uploaded reports are written only to
@@ -22,9 +22,9 @@ endpoint; use the Streamlit URL as the Report Analysis module destination.
    sent to Groq for the analysis step.
 
 Community Cloud is free community hosting, not an uptime-guaranteed production
-service. It can sleep, rebuild, throttle, or stop an app that exceeds its current
-resource limits. PaddleOCR accuracy must be checked after the 768-pixel detector
-limit used to reduce memory.
+service. It can sleep, rebuild, or throttle. The cloud deployment uses lightweight
+Tesseract OCR so it can operate within Community Cloud's memory limit; validate
+OCR accuracy against representative medical reports.
 
 Standalone deployment copy of the FYP OCR pipeline. The original FYP OCR folder is unchanged.
 Streamlit, patient documents, generated results, the virtual environment, and the
