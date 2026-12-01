@@ -22,7 +22,7 @@ SUPPORTED_TYPES = ["pdf", "png", "jpg", "jpeg", "tif", "tiff", "bmp", "webp"]
 
 st.set_page_config(
     page_title="Medical Report Analyzer",
-    page_icon="âœš",
+    page_icon="⚕",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -219,12 +219,12 @@ def results_table(results: list[dict]) -> str:
             )
             reference = f'<span class="range-main">Phase-specific ranges</span><div class="phase-list">{phases}</div>'
         else:
-            reference = f'<span class="range-main">{esc(result.get("reference_range"), "â€”")}</span>'
+            reference = f'<span class="range-main">{esc(result.get("reference_range"), "—")}</span>'
         rows.append(
             "<tr>"
             f'<td><span class="test-name">{esc(result.get("test"))}</span></td>'
             f'<td><span class="value-strong">{esc(result.get("value"))}</span></td>'
-            f'<td>{esc(result.get("unit"), "â€”")}</td>'
+            f'<td>{esc(result.get("unit"), "—")}</td>'
             f'<td>{reference}</td>'
             f'<td>{status_badge(result.get("status"), small=True)}</td>'
             "</tr>"
@@ -266,17 +266,17 @@ def item_text(item: Any) -> str:
         for key, value in item.items()
         if key not in {"source_block_id", "type"} and value not in (None, "", [], {})
     ]
-    return " Â· ".join(parts)
+    return " · ".join(parts)
 
 
 st.markdown(
     """
     <div class="app-nav">
       <div class="brand">
-        <div class="brand-mark">âœš</div>
+        <div class="brand-mark">⚕</div>
         <div><div class="brand-name">Medical Report Analyzer</div><div class="brand-sub">OCR & clinical document intelligence</div></div>
       </div>
-      <div class="secure-label">Private processing Â· Evidence-aware analysis</div>
+      <div class="secure-label">Private processing &middot; Evidence-aware analysis</div>
     </div>
     <div class="hero">
       <div class="hero-kicker">AI-ASSISTED DOCUMENT REVIEW</div>
@@ -302,7 +302,7 @@ if uploaded is not None:
         st.session_state.pop("report_response", None)
 
     file_row, action_row = st.columns([3, 1])
-    file_row.caption(f"Selected: **{uploaded.name}** Â· {len(file_bytes) / 1024:.1f} KB")
+    file_row.caption(f"Selected: **{uploaded.name}** · {len(file_bytes) / 1024:.1f} KB")
     analyze_clicked = action_row.button("Analyze report", type="primary", use_container_width=True)
 
     if analyze_clicked:
