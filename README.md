@@ -14,7 +14,7 @@ endpoint; use the Streamlit URL as the Report Analysis module destination.
    ```toml
    GROQ_API_KEY = "your-real-key"
    GROQ_MODEL = "openai/gpt-oss-20b"
-   OCR_PSM = "6"
+   OCR_PSM = "11"
    ```
 
 4. Deploy, then test one image and one PDF. Uploaded reports are written only to

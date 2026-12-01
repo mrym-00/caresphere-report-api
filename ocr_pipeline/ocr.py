@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import os
+import shutil
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -10,13 +12,19 @@ from pytesseract import Output
 from .models import OCRToken
 
 
+if os.name == "nt" and shutil.which("tesseract") is None:
+    windows_tesseract = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
+    if windows_tesseract.exists():
+        pytesseract.pytesseract.tesseract_cmd = str(windows_tesseract)
+
+
 class OCREngine:
     """Lightweight Tesseract OCR suitable for free, memory-limited hosting."""
 
     def __init__(self, language: str = "en", min_confidence: float = 0.45) -> None:
         self.language = {"en": "eng"}.get(language, language)
         self.min_confidence = min_confidence * 100
-        self.page_segmentation_mode = int(os.getenv("OCR_PSM", "6"))
+        self.page_segmentation_mode = int(os.getenv("OCR_PSM", "11"))
         self.timeout_seconds = int(os.getenv("OCR_TIMEOUT_SECONDS", "90"))
         cv2.setNumThreads(1)
 
