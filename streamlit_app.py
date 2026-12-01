@@ -4,9 +4,19 @@ import hashlib
 import html
 import json
 import base64
+import logging
+import os
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
+
+# These must be set before importing the OCR service/Paddle native runtime.
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
+os.environ.setdefault("FLAGS_use_mkldnn", "0")
 
 import streamlit as st
 from dotenv import load_dotenv
@@ -185,9 +195,25 @@ st.markdown(
 )
 
 
-@st.cache_resource(show_spinner="Preparing the analysis engine...")
-def get_service() -> ReportAnalysisService:
-    return ReportAnalysisService()
+class AnalysisWorker:
+    """Keep Paddle creation and inference on the same dedicated OS thread."""
+
+    def __init__(self) -> None:
+        self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="report-ocr")
+        self._service: ReportAnalysisService | None = None
+
+    def _analyze(self, report_path: str) -> dict:
+        if self._service is None:
+            self._service = ReportAnalysisService()
+        return self._service.analyze_file(Path(report_path))
+
+    def analyze_file(self, report_path: Path) -> dict:
+        return self._executor.submit(self._analyze, str(report_path)).result()
+
+
+@st.cache_resource
+def get_analysis_worker() -> AnalysisWorker:
+    return AnalysisWorker()
 
 
 def esc(value: Any, fallback: str = "Not available") -> str:
@@ -331,11 +357,12 @@ if uploaded is not None:
                 st.write("Extracting document content")
                 report_path.write_bytes(file_bytes)
                 st.write("Reconstructing text and tables")
-                response = get_service().analyze_file(report_path)
+                response = get_analysis_worker().analyze_file(report_path)
                 st.write("Preparing the structured review")
                 st.session_state["report_response"] = response
                 progress.update(label="Analysis complete", state="complete", expanded=False)
         except Exception as exc:
+            logging.exception("Medical report analysis failed")
             st.error(f"Analysis failed: {exc}")
         finally:
             try:

@@ -2,6 +2,15 @@ from __future__ import annotations
 
 import os
 
+# Paddle/oneDNN predictors are sensitive to implicit CPU thread pools on small
+# shared Linux instances. Set conservative defaults before importing either
+# OpenCV or Paddle so the native runtimes see them during initialization.
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("NUMEXPR_NUM_THREADS", "1")
+os.environ.setdefault("FLAGS_use_mkldnn", "0")
+
 import cv2
 import numpy as np
 from paddleocr import PaddleOCR
