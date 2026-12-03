@@ -30,8 +30,8 @@ from chat_store import (
 
 
 st.set_page_config(
-    page_title="MedGuide",
-    page_icon="D",
+    page_title="CareSphere Assistant",
+    page_icon="+",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -400,6 +400,59 @@ st.markdown(
         border-color: #1e40af !important;
         color: #ffffff !important;
     }
+    /* Compact welcome: keep examples and the composer within a phone screen. */
+    :root {
+        --accent: #0f8c83;
+        --accent-dark: #08766e;
+        --accent-soft: #edf8f5;
+        --line: #dfebe7;
+    }
+    .main .block-container, [data-testid="stMainBlockContainer"] {
+        max-width: 720px;
+        padding: 1rem 1.1rem 5rem !important;
+    }
+    .hero { padding: clamp(12px, 4vh, 36px) 0 12px; }
+    .hero-logo {
+        width: 44px; height: 44px; border-radius: 14px;
+        margin: 0 auto 16px; font-size: 28px;
+        background: #e8f6f1; color: #08766e;
+        box-shadow: none;
+    }
+    .hero h1 {
+        font-size: clamp(1.4rem, 5.5vw, 1.8rem);
+        line-height: 1.2; margin-bottom: 8px;
+        color: #193d37; letter-spacing: -.035em;
+    }
+    .hero p { font-size: .88rem; line-height: 1.5; max-width: 290px; }
+    .prompt-label {
+        font-size: .72rem; font-weight: 500;
+        margin: 8px 0 4px; text-transform: none;
+    }
+    .stApp .stButton > button {
+        min-height: 44px !important; padding: .5rem .8rem !important;
+        border-radius: 12px !important;
+        background: #f4faf7 !important;
+        border-color: #d9e9e2 !important;
+        box-shadow: none !important;
+    }
+    .stApp .stButton > button:hover {
+        background: #e8f6ef !important; border-color: #72b9a6 !important;
+        transform: none !important;
+    }
+    .stApp .stButton > button p { font-size: .85rem !important; line-height: 1.4; }
+    [data-testid="stChatInput"], [data-testid="stChatInput"] > div,
+    [data-testid="stChatInput"] textarea { background: #f4f8f6 !important; }
+    [data-testid="stChatInput"] { border-color: #d6e5df; box-shadow: none; }
+    [data-testid="stChatInput"]:focus-within { border-color: #0f8c83; box-shadow: none; }
+    [data-testid="stBottomBlockContainer"] { padding: .5rem 1rem .75rem !important; }
+    .footer-note { font-size: .7rem; margin-top: 10px; line-height: 1.4; color: #7b8b84; }
+    .conversation-header { padding: 0 0 .6rem; margin-bottom: 0; }
+    .conversation-title { font-size: .88rem; }
+    .status { font-size: .7rem; }
+    @media (max-height: 640px) {
+        .hero { padding-top: 6px; }
+        .hero-logo { margin-bottom: 10px; width: 36px; height: 36px; }
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -467,10 +520,10 @@ with st.sidebar:
     st.markdown(
         """
         <div class="side-brand">
-            <div class="side-logo">D</div>
+            <div class="side-logo">+</div>
             <div>
-                <div class="side-name">MedGuide</div>
-                <div class="side-caption">Clinical health assistant</div>
+                <div class="side-name">CareSphere</div>
+                <div class="side-caption">Your health assistant</div>
             </div>
         </div>
         """,
@@ -542,41 +595,29 @@ if not st.session_state.messages:
     st.markdown(
         """
         <section class="hero">
-            <div class="hero-logo">D</div>
-            <h1>How can I help with your health concern?</h1>
-            <p>
-                Describe what you are experiencing in your own words. I will use
-                the clinical reference to provide clear, practical information across
-                dermatology, orthopedics, cardiology, and endocrinology.
-            </p>
-            <div class="safety-pill">
-                <span class="safety-dot"></span>
-                Information only - not a medical diagnosis
-            </div>
+            <div class="hero-logo" aria-hidden="true">+</div>
+            <h1>How are you feeling?</h1>
+            <p>Tell me your symptoms. Let’s take it one step at a time.</p>
         </section>
-        <div class="prompt-label">START WITH AN EXAMPLE</div>
+        <div class="prompt-label">Or try a question</div>
         """,
         unsafe_allow_html=True,
     )
 
     examples = [
-        "I have an itchy rash that gets worse at night.",
-        "My shoulder hurts and feels weak when I lift my arm.",
-        "I get chest pressure when walking uphill.",
-        "I feel very thirsty and urinate frequently.",
+        ("An itchy rash", "I have an itchy rash that gets worse at night."),
+        ("Shoulder pain", "My shoulder hurts when I lift my arm."),
     ]
-    for row in (examples[:2], examples[2:]):
-        columns = st.columns(2, gap="small")
-        for column, example in zip(columns, row):
-            if column.button(example, use_container_width=True):
-                st.session_state.pending_prompt = example
-                st.rerun()
+    for label, example in examples:
+        if st.button(label, key=f"example_{label}", use_container_width=True):
+            st.session_state.pending_prompt = example
+            st.rerun()
 else:
     st.markdown(
         """
         <div class="conversation-header">
-            <span class="conversation-title">Health information conversation</span>
-            <span class="status"><span class="status-dot"></span>Assistant ready</span>
+            <span class="conversation-title">CareSphere Assistant</span>
+            <span class="status"><span class="status-dot"></span>Ready</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -589,7 +630,7 @@ for message in st.session_state.messages:
         st.markdown(message.content)
 
 
-typed_prompt = st.chat_input("Message MedGuide...")
+typed_prompt = st.chat_input("How are you feeling?")
 prompt = typed_prompt or st.session_state.pop("pending_prompt", None)
 
 if prompt:
@@ -630,6 +671,6 @@ if prompt:
     add_message(st.session_state.conversation_id, "assistant", response)
 
 st.markdown(
-    '<div class="footer-note">MedGuide can make mistakes. Verify important information with a qualified clinician.</div>',
+    '<div class="footer-note">Health information only. Not a diagnosis.</div>',
     unsafe_allow_html=True,
 )
