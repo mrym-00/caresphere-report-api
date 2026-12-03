@@ -49,7 +49,11 @@ st.markdown(
       .stApp { background: var(--canvas); color: var(--ink); }
       .block-container { max-width: 1180px; padding-top: 1.6rem; padding-bottom: 4rem; }
       header[data-testid="stHeader"] { background: transparent; }
-      #MainMenu, footer, div[data-testid="stToolbar"] { visibility: hidden; }
+      #MainMenu, footer, [data-testid="stToolbar"],
+      [data-testid="stAppDeployButton"], [data-testid="stStatusWidget"],
+      [data-testid="stDecoration"], [data-testid="stAppCreatorAvatar"],
+      [class*="viewerBadge"], [class*="_viewerBadge"],
+      [data-testid="stSidebarNav"] { display: none !important; }
 
       .app-nav {
         display: flex; align-items: center; justify-content: space-between;

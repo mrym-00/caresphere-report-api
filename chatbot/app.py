@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 
 import streamlit as st
+import streamlit.components.v1 as components
 from langchain_core.messages import AIMessage, HumanMessage
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -38,6 +39,13 @@ st.set_page_config(
 st.markdown(
     """
     <style>
+    #MainMenu, footer, [data-testid="stToolbar"],
+    [data-testid="stAppDeployButton"], [data-testid="stStatusWidget"],
+    [data-testid="stDecoration"], [data-testid="stAppCreatorAvatar"],
+    [class*="viewerBadge"], [class*="_viewerBadge"],
+    [data-testid="stSidebarNav"] {
+        display: none !important;
+    }
     /* ---------- Foundation ---------- */
     :root {
         --ink: #202123;
@@ -410,6 +418,7 @@ def open_conversation(conversation_id: str) -> None:
     st.session_state.conversation_id = conversation_id
     st.session_state.messages = stored_messages(conversation_id)
     st.session_state.pop("pending_prompt", None)
+    st.session_state.close_chat_sidebar = True
 
 
 def start_new_conversation() -> None:
@@ -431,6 +440,27 @@ if "conversation_id" not in st.session_state:
     open_conversation(first_conversation)
 elif "messages" not in st.session_state:
     st.session_state.messages = stored_messages(st.session_state.conversation_id)
+
+if st.session_state.pop("close_chat_sidebar", False):
+    # Streamlit 1.40 has no Python API for closing an already-open sidebar.
+    # Click its own close control so its frontend state stays in sync.
+    components.html(
+        """<script>
+        const doc = window.parent.document;
+        function closeSidebar() {
+          const sidebar = doc.querySelector('[data-testid="stSidebar"]');
+          if (!sidebar || sidebar.getAttribute('aria-expanded') === 'false') return;
+          const button = sidebar.querySelector(
+            '[data-testid="stSidebarCollapseButton"] button, ' +
+            'button[data-testid="baseButton-headerNoPadding"], ' +
+            'button[kind="headerNoPadding"], button[aria-label="Close sidebar"]'
+          );
+          if (button) button.click();
+        }
+        [100, 400, 900].forEach(delay => setTimeout(closeSidebar, delay));
+        </script>""",
+        height=0,
+    )
 
 
 with st.sidebar:
