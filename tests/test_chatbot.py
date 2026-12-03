@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "chatbot"))
-from Symptoms_based_chatbot import ClinicalRetriever, format_history
+from Symptoms_based_chatbot import ClinicalRetriever, format_history, _needs_simplification
 from langchain_core.documents import Document
 from langchain_core.messages import HumanMessage, AIMessage
 import chat_store
@@ -43,3 +43,7 @@ def test_history_keeps_recent_turns():
     result = format_history(history)
     assert "User: 0\n" not in result
     assert "Assistant: reply" in result
+
+
+def test_medicine_suggestions_require_rewrite():
+    assert _needs_simplification("Consider a topical steroid or antihistamine.")

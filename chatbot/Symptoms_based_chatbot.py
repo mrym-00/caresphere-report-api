@@ -48,7 +48,8 @@ STRICT RESPONSE STYLE:
 - Never name a specific disease subtype when the symptoms do not distinguish it.
 - State one general concern; do not list multiple speculative alternative conditions.
 - Give only one or two essential next steps. Do not provide a long test list.
-- Do not diagnose or prescribe treatment.
+- Do not diagnose or recommend medicines, including over-the-counter drugs,
+  steroids, antihistamines, or drug doses. Leave treatment decisions to a clinician.
 - Mention urgent warning signs briefly only when relevant. If they are already
   present, lead with urgent-care advice.
 - A routine abnormal test result alone is not an emergency. Recommend emergency
@@ -81,7 +82,8 @@ Rules:
 - Do not use headings, bullets, tables, record IDs, source IDs, or drug lists.
 - Keep only: the main general concern, one useful next step, relevant emergency
   warning signs, and a brief recommendation to see a healthcare professional.
-- Do not add facts, diagnose the user, or prescribe treatment.
+- Do not add facts or diagnose the user. Remove medicine suggestions, including
+  over-the-counter products, steroids, antihistamines, and drug doses.
 Return only the rewritten response.""",
         ),
         ("human", "{response}"),
@@ -103,6 +105,9 @@ def _needs_simplification(response: str) -> bool:
         "| ---",
         "\n- ",
         "\n* ",
+        "steroid",
+        "antihistamine",
+        "take medication",
     )
     return len(response.split()) > 100 or any(marker in lowered for marker in complex_markers)
 
