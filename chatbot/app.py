@@ -411,7 +411,13 @@ st.markdown(
         max-width: 720px;
         padding: 1rem 1.1rem 5rem !important;
     }
-    .hero { padding: clamp(12px, 4vh, 36px) 0 12px; }
+    .hero {
+        padding: 20px 16px 18px;
+        margin: 12px 0 10px;
+        border: 1px solid #deede6;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #f1faf5, #ffffff);
+    }
     .hero-logo {
         width: 44px; height: 44px; border-radius: 14px;
         margin: 0 auto 16px; font-size: 28px;
@@ -424,6 +430,11 @@ st.markdown(
         color: #193d37; letter-spacing: -.035em;
     }
     .hero p { font-size: .88rem; line-height: 1.5; max-width: 290px; }
+    .welcome-scope {
+        margin-top: 14px; color: #52786b;
+        font-size: .72rem; line-height: 1.5;
+        letter-spacing: .015em;
+    }
     .prompt-label {
         font-size: .72rem; font-weight: 500;
         margin: 8px 0 4px; text-transform: none;
@@ -450,7 +461,7 @@ st.markdown(
     .conversation-title { font-size: .88rem; }
     .status { font-size: .7rem; }
     @media (max-height: 640px) {
-        .hero { padding-top: 6px; }
+        .hero { padding-top: 12px; margin-top: 4px; }
         .hero-logo { margin-bottom: 10px; width: 36px; height: 36px; }
     }
     </style>
@@ -596,17 +607,18 @@ if not st.session_state.messages:
         """
         <section class="hero">
             <div class="hero-logo" aria-hidden="true">+</div>
-            <h1>How are you feeling?</h1>
-            <p>Tell me your symptoms. Let’s take it one step at a time.</p>
+            <h1>Understand your symptoms</h1>
+            <p>Describe what you’re feeling and get clear guidance based on medical references.</p>
+            <div class="welcome-scope">Skin · Joints · Heart · Hormones</div>
         </section>
-        <div class="prompt-label">Or try a question</div>
+        <div class="prompt-label">Not sure where to start? Try asking</div>
         """,
         unsafe_allow_html=True,
     )
 
     examples = [
-        ("An itchy rash", "I have an itchy rash that gets worse at night."),
-        ("Shoulder pain", "My shoulder hurts when I lift my arm."),
+        ("Why does my rash itch at night?", "I have an itchy rash that gets worse at night. What should I do next?"),
+        ("My shoulder hurts when I lift my arm", "My shoulder hurts when I lift my arm. What should I do next?"),
     ]
     for label, example in examples:
         if st.button(label, key=f"example_{label}", use_container_width=True):
@@ -630,7 +642,7 @@ for message in st.session_state.messages:
         st.markdown(message.content)
 
 
-typed_prompt = st.chat_input("How are you feeling?")
+typed_prompt = st.chat_input("Describe your symptoms...")
 prompt = typed_prompt or st.session_state.pop("pending_prompt", None)
 
 if prompt:
