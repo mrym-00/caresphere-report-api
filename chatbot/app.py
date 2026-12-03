@@ -412,11 +412,11 @@ st.markdown(
         padding: 1rem 1.1rem 5rem !important;
     }
     .hero {
-        padding: 20px 16px 18px;
+        padding: 20px 4px 18px;
         margin: 12px 0 10px;
-        border: 1px solid #deede6;
-        border-radius: 22px;
-        background: linear-gradient(145deg, #f1faf5, #ffffff);
+        border: 0;
+        border-radius: 0;
+        background: #ffffff;
     }
     .hero-logo {
         width: 44px; height: 44px; border-radius: 14px;
@@ -442,7 +442,7 @@ st.markdown(
     .stApp .stButton > button {
         min-height: 44px !important; padding: .5rem .8rem !important;
         border-radius: 12px !important;
-        background: #f4faf7 !important;
+        background: #ffffff !important;
         border-color: #d9e9e2 !important;
         box-shadow: none !important;
     }
