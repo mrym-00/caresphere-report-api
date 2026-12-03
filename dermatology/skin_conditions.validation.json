@@ -1,0 +1,26 @@
+[
+  {
+    "sample": "Eczema_19.jpg",
+    "class_index": 2,
+    "confidence": 0.9495801329612732,
+    "max_error": 2.384185791015625e-07
+  },
+  {
+    "sample": "Carcinoma_42.jpg",
+    "class_index": 1,
+    "confidence": 0.7047646641731262,
+    "max_error": 1.3709068298339844e-06
+  },
+  {
+    "sample": "Keratosis_1.png",
+    "class_index": 3,
+    "confidence": 0.6212966442108154,
+    "max_error": 1.1324882507324219e-06
+  },
+  {
+    "sample": "Milia_54.jpg",
+    "class_index": 4,
+    "confidence": 0.515533447265625,
+    "max_error": 5.424022674560547e-06
+  }
+]

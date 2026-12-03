@@ -17,3 +17,4 @@ pyarrow==15.0.2
 fastembed>=0.7,<0.8
 pypdf>=6,<7
 langchain-text-splitters>=1.1,<2
+ai-edge-litert==2.4.1
