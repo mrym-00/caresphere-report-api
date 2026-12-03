@@ -38,14 +38,51 @@ html,body,[class*="css"] {font-family:'DM Sans',sans-serif; color-scheme:light;}
 .skin-result p {font-size:13px;color:#4a7a6d;margin:4px 0;}
 @media(max-height:650px) {.skin-hero{padding:16px;margin-bottom:16px}.skin-hero h1{font-size:23px}}
 </style>
-<section class="skin-hero">
-  <div class="skin-kicker">CareSphere · Dermatology</div>
-  <h1>A little clarity for your skin</h1>
-  <p>Upload a skin photo to see which condition your image most resembles.</p>
-</section>
-<div class="skin-step">01 / ADD A PHOTO</div>
-<div class="skin-heading">Let’s take a closer look</div>
-<div class="skin-hint">Use a clear, well-lit close-up without filters.</div>
+""", unsafe_allow_html=True)
+
+# The real uploader button fills the card, so both illustrated upload area and
+# the visible Browse Photo action use the browser's native file-input gesture.
+st.markdown("""
+<style>
+.main .block-container,[data-testid="stMainBlockContainer"] {padding:16px 20px!important;}
+[data-testid="stVerticalBlock"] {gap:0;}
+[data-testid="stFileUploader"] {
+  position:relative; background:#fff; padding:24px;
+  border:0; border-radius:26px;
+  box-shadow:0 8px 28px #008f7712;
+  min-height:calc(100dvh - 34px); box-sizing:border-box;
+}
+[data-testid="stFileUploaderDropzone"] {
+  position:relative; padding:0; background:transparent;
+  min-height:calc(100dvh - 82px); border:0;
+}
+[data-testid="stFileUploaderDropzone"] > div,
+[data-testid="stFileUploaderDropzoneInstructions"] {display:none!important;}
+[data-testid="stFileUploaderDropzone"] button {
+  position:absolute; inset:0; width:100%; height:100%;
+  border:0!important; border-radius:18px; cursor:pointer;
+  background:transparent!important; box-shadow:none!important;
+  color:transparent!important; font-size:0!important;
+}
+[data-testid="stFileUploaderDropzone"] button > * {visibility:hidden;}
+[data-testid="stFileUploaderDropzone"] button::before {
+  content:'Upload Skin Photo\\A PNG, JPG or WebP up to 15 MB';
+  white-space:pre-wrap; display:flex; align-items:center; justify-content:center;
+  position:absolute; left:0; right:0; top:calc(50% - 138px);
+  height:188px; border:1.5px solid #b2e8df; border-radius:20px;
+  background:#f4fdfb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24' fill='%2300c9a7'%3E%3Cpath d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM5 19l4-5 3 4 3-3 4 4H5zM18 10h-2V8h-2V6h2V4h2v2h2v2h-2v2z'/%3E%3C/svg%3E") center 26px/44px no-repeat;
+  box-sizing:border-box; padding:78px 8px 12px;
+  color:#1a2e2a; font-size:14px; font-weight:600; line-height:1.8;
+}
+[data-testid="stFileUploaderDropzone"] button::after {
+  content:'Browse Photo'; display:flex; align-items:center; justify-content:center;
+  position:absolute; left:0; right:0; top:calc(50% + 68px); height:52px;
+  border-radius:15px; background:#00b898; color:white;
+  font-size:16px; font-weight:700;
+}
+[data-testid="stFileUploaderDropzone"] button:hover::after {background:#008f77;}
+[data-testid="stFileUploaderDropzone"] button:focus-visible {outline:3px solid #008f77;outline-offset:4px;}
+</style>
 """, unsafe_allow_html=True)
 
 
@@ -56,6 +93,10 @@ def classifier():
 
 upload = st.file_uploader("Choose a skin photo", type=["jpg", "jpeg", "png", "webp"], label_visibility="collapsed")
 if upload is not None:
+    st.markdown("""<style>
+    [data-testid="stFileUploader"] {min-height:0;margin-bottom:16px;}
+    [data-testid="stFileUploaderDropzone"] {min-height:300px;}
+    </style>""", unsafe_allow_html=True)
     try:
         if upload.size > MAX_BYTES:
             raise ValueError("Please choose a photo smaller than 15 MB.")
@@ -91,4 +132,5 @@ if upload is not None:
 else:
     st.session_state.pop("skin_result", None)
 
-st.markdown('<div class="skin-note">Screens for Acne, Carcinoma, Eczema, Keratosis, Milia and Rosacea.<br>Screening support only. Photos are processed for this session and are not saved to disk.</div>', unsafe_allow_html=True)
+if upload is not None:
+    st.markdown('<div class="skin-note">Screening support only. Photos are processed for this session and are not saved to disk.</div>', unsafe_allow_html=True)
